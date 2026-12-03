@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAVV MBA Semester 1 Papers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: fixed subject rail on the left, exam-paper style question sheets on the right. */
+:root{
+  --bg:#f2f5f4; --surface:#ffffff; --ink:#15201e; --muted:#586763; --line:#d9e0dd;
+  --accent:#0f6b5c; --accent-ink:#ffffff; --accent-soft:#e0f0ec; --mark:#f6d56a;
+  --good:#17703f; --fair:#9a5b00; --low:#b3261e;
+  --ui:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1514; --surface:#16201e; --ink:#e3ece9; --muted:#97a8a3; --line:#2a3834;
+    --accent:#5fd0b8; --accent-ink:#06201a; --accent-soft:#17302b; --mark:#7a6212;
+    --good:#4cc38a; --fair:#e0a24a; --low:#f28b82; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1514; --surface:#16201e; --ink:#e3ece9; --muted:#97a8a3; --line:#2a3834;
+  --accent:#5fd0b8; --accent-ink:#06201a; --accent-soft:#17302b; --mark:#7a6212;
+  --good:#4cc38a; --fair:#e0a24a; --low:#f28b82; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--ui);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.app{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
+/* rail */
+.rail{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:22px 14px 22px 18px;border-right:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;flex-direction:column;gap:2px;padding:0 6px}
+.brand b{font-size:17px;letter-spacing:-.01em}
+.brand span{font-size:12.5px;color:var(--muted)}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav .lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:6px 8px}
+.nav button{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;cursor:pointer;line-height:1.3}
+.nav button:hover{background:var(--accent-soft)}
+.nav button[aria-current=true]{background:var(--accent);color:var(--accent-ink)}
+.nav .n{font-variant-numeric:tabular-nums;font-size:12px;opacity:.75}
+.foot{margin-top:auto;font-size:12px;color:var(--muted);padding:0 6px}
+/* content */
+.content{padding:26px clamp(16px,3.5vw,44px) 70px;max-width:980px;width:100%}
+h1{font-size:26px;line-height:1.2;margin:0 0 4px;letter-spacing:-.015em;text-wrap:balance}
+.lede{color:var(--muted);margin:0 0 18px;max-width:68ch}
+.notice{border:1px solid var(--line);border-left:4px solid var(--fair);background:var(--surface);border-radius:10px;padding:10px 14px;font-size:13.5px;color:var(--muted);margin:0 0 20px}
+.notice b{color:var(--ink)}
+/* overview */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:22px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:12.5px;color:var(--muted)}
+h2{font-size:15px;margin:22px 0 8px}
+.gridwrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+table.cov{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}
+.cov th,.cov td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line)}
+.cov th{font-weight:500;color:var(--muted);font-size:12px;white-space:nowrap}
+.cov th:first-child,.cov td:first-child{text-align:left;padding-left:14px;white-space:normal;min-width:190px}
+.cov tr:last-child td{border-bottom:0}
+.cell{width:26px;height:26px;border-radius:7px;border:0;background:var(--accent);cursor:pointer;opacity:.9}
+.cell:hover{opacity:1;transform:translateY(-1px)}
+.cell.fair{background:color-mix(in srgb,var(--accent) 55%,var(--surface))}
+.cell.low{background:transparent;border:2px dashed var(--low)}
+.none{color:var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--muted);margin:10px 2px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--accent);vertical-align:-1px;margin-right:6px}
+.legend i.fair{background:color-mix(in srgb,var(--accent) 55%,var(--surface))}
+.legend i.low{background:transparent;border:2px dashed var(--low)}
+/* toolbar */
+.toolbar{position:sticky;top:0;z-index:4;background:var(--bg);padding:10px 0 12px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.search{flex:1;min-width:210px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tog{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--muted);cursor:pointer;user-select:none}
+.count{font-size:13px;color:var(--muted);margin:12px 0 2px}
+/* paper sheet */
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:14px 0;overflow:hidden}
+.shead{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);cursor:pointer}
+.shead h3{margin:0;font-size:18px;letter-spacing:-.01em}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums}
+.sp{flex:1}
+.pill{font-size:11.5px;padding:2px 9px;border-radius:999px;border:1px solid currentColor}
+.pill.good{color:var(--good)}.pill.fair{color:var(--fair)}.pill.low{color:var(--low)}
+.pdf{font-size:12.5px;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:4px 10px;white-space:nowrap}
+.pdf:hover{background:var(--accent-soft)}
+.chev{transition:transform .15s;color:var(--muted)}
+.vt{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.vt button{background:none;border:0;padding:4px 11px;font-size:12.5px;cursor:pointer;color:var(--muted)}
+.vt button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.scan{display:flex;flex-direction:column;gap:12px;padding-top:14px;align-items:center}
+.scan img{width:100%;max-width:820px;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+.scan .cap{font-size:12.5px;color:var(--muted);align-self:flex-start}
+.fallback{font-family:var(--serif);font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:68ch;padding-top:10px}
+.sheet.closed .chev{transform:rotate(-90deg)}
+.sheet.closed .sbody{display:none}
+.sbody{padding:6px 18px 18px}
+.instr{font-size:13px;color:var(--muted);background:var(--accent-soft);border-radius:8px;padding:8px 12px;margin:12px 0 4px}
+.sec{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:20px 0 4px;display:flex;align-items:center;gap:10px}
+.sec::after{content:"";flex:1;height:1px;background:var(--line)}
+.q{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:2px 10px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.q:last-child{border-bottom:0}
+.qn{font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums;font-size:14px;padding-top:2px}
+.qt{font-family:var(--serif);font-size:16.5px;line-height:1.6;max-width:68ch;overflow-wrap:anywhere}
+.qt p{margin:0 0 4px}
+.qt .sub{padding-left:14px}
+.qt.clamp{max-height:9.5em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.more{grid-column:2;justify-self:start;background:none;border:0;color:var(--accent);cursor:pointer;padding:2px 0;font-size:13px}
+.acts{display:flex;gap:4px;align-items:flex-start}
+.ic{border:1px solid transparent;background:none;border-radius:8px;width:30px;height:30px;cursor:pointer;color:var(--muted);font-size:15px;line-height:1}
+.ic:hover{background:var(--accent-soft);color:var(--ink)}
+.ic[aria-pressed=true]{color:#b8860b}
+.rep{grid-column:2/4;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:12px;color:var(--muted)}
+.rep span.t{background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 8px;font-weight:500}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+.empty{padding:40px 10px;text-align:center;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.q.hasans{grid-template-columns:46px minmax(0,1fr) auto}
+.mk{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;margin-left:6px}
+.abtn{grid-column:2;justify-self:start;margin-top:8px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:500;cursor:pointer}
+.abtn:hover{background:var(--accent);color:var(--accent-ink)}
+.abtn[aria-expanded=true]{background:var(--accent);color:var(--accent-ink)}
+.ans{grid-column:2/4;margin-top:10px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:6px 18px 14px;background:color-mix(in srgb,var(--accent-soft) 45%,var(--surface))}
+.ans .atl{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:10px 0 0}
+.ans .at{font-weight:600;font-size:16px;margin:2px 0 6px}
+.ans h4{font-size:14px;margin:14px 0 4px;color:var(--accent)}
+.ans p{margin:0 0 8px;max-width:70ch}
+.ans ul,.ans ol{margin:0 0 8px;padding-left:22px;max-width:70ch}
+.ans li{margin:2px 0}
+.ans .tw{overflow-x:auto;margin:8px 0 12px;max-width:100%}.ans table{border-collapse:collapse;font-size:13px;line-height:1.4;min-width:50%}.ans th,.ans td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}.ans th{background:var(--bg);font-weight:600;white-space:nowrap}.ans td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.ans tr:last-child td{}.ans hr{border:0;border-top:1px dashed var(--line);margin:14px 0 4px}
+.ans .acp{background:none;border:0;color:var(--muted);font-size:12.5px;cursor:pointer;padding:4px 0;margin-top:4px}
+.ans .acp:hover{color:var(--accent)}
+.basis{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted);max-width:70ch}
+.basis b{color:var(--ink)}
+.case{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:10px 0 4px;padding:10px 14px;font-size:14px}
+.case b{display:block;font-size:14.5px;margin-bottom:2px}
+.case p{margin:0;color:var(--muted);max-width:72ch}
+.ansnote{border-left-color:var(--good)}
+@media (max-width:820px){
+  .q.hasans{grid-template-columns:40px minmax(0,1fr)}
+  .abtn,.ans{grid-column:2}
+  .app{grid-template-columns:1fr}
+  .rail{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 16px;gap:10px}
+  .foot{display:none}
+  .nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px}
+  .nav .lbl{display:none}
+  .nav button{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+  .q{grid-template-columns:28px minmax(0,1fr)}
+  .acts{grid-column:2;margin-top:4px}
+  .rep{grid-column:2}
+  .more{grid-column:2}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <div class="brand"><b>DAVV MBA Semester 1</b><span>Question papers, 2016 to 2025</span></div>
+    <nav class="nav" id="nav" aria-label="Subjects"></nav>
+    <div class="foot">Unofficial study compilation. Papers belong to Devi Ahilya Vishwavidyalaya, Indore.</div>
+  </aside>
+  <main class="content" id="main"></main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const SUBJ=[
+ ['mpp','Principles & Practices of Management','Management Principles & Practices before 2020'],
+ ['qt','Quantitative Techniques','Called Mathematics & Statistics for Managers before 2020'],
+ ['acc','Accounting for Managers',''],
+ ['it','IT & E-Business Fundamentals',''],
+ ['be','Business Environment',''],
+ ['ob','Organisation Behaviour','Organisational Behaviour & Processes before 2020'],
+ ['bc','Business Communication',''],
+ ['me','Managerial Economics','New scheme, from 2022'],
+ ['bl','Business Legislation','Old scheme, last held 2018']
+];
+const ORDER=['Jan 2016','Jan 2017','Jan 2018','Feb 2019','Jan 2020','Feb–Mar 2022','Apr 2023','May–Jun 2024','Feb 2025','Dec 2025'];
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+let CUR={},openAns=new Set(),DATA=[],view='overview',yr='all',term='',repOnly=false,starOnly=false,closed={},scanMode={};
+let stars=new Set();
+try{stars=new Set(JSON.parse(localStorage.getItem('davv-stars')||'[]'))}catch(_){}
+function saveStars(){try{localStorage.setItem('davv-stars',JSON.stringify([...stars]))}catch(_){}}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1600)}
+
+/* ---------- answers ---------- */
+function inl(t){return esc(t).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<i>$2</i>')}
+function mdr(md){
+  const out=[];let list=null,para=[],tb=null;
+  const ft=()=>{if(tb){const rows=tb.filter(r=>!r.every(c=>/^:?-{2,}:?$/.test(c)));if(rows.length){const num=c=>/^[-+]?[\d,.]+( [FA])?$/.test(c.replace(/\*\*/g,'').trim());const cell=(c,t)=>'<'+t+(t==='td'&&num(c)?' class="n"':'')+'>'+inl(c)+'</'+t+'>';out.push('<div class="tw"><table><thead><tr>'+rows[0].map(c=>cell(c,'th')).join('')+'</tr></thead><tbody>'+rows.slice(1).map(r=>'<tr>'+r.map(c=>cell(c,'td')).join('')+'</tr>').join('')+'</tbody></table></div>')}tb=null}};
+  const fp=()=>{ft();if(para.length){out.push('<p>'+inl(para.join(' '))+'</p>');para=[]}};
+  const fl=()=>{if(list){out.push('<'+list.t+'>'+list.i.map(x=>'<li>'+inl(x)+'</li>').join('')+'</'+list.t+'>');list=null}};
+  for(const raw of md.split('\n')){
+    const l=raw.trimEnd();let m;
+    if(!l.trim()){fp();fl();continue}
+    if(/^\s*\|.*\|\s*$/.test(l)){if(!tb){fp();fl();tb=[]}tb.push(l.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim()));continue}
+    if(m=l.match(/^##\s+(.*)$/)){fp();fl();out.push('<h4>'+inl(m[1])+'</h4>');continue}
+    if(m=l.match(/^\s*[-*]\s+(.*)$/)){fp();if(!list||list.t!=='ul'){fl();list={t:'ul',i:[]}}list.i.push(m[1]);continue}
+    if(m=l.match(/^\s*\d+\.\s+(.*)$/)){fp();if(!list||list.t!=='ol'){fl();list={t:'ol',i:[]}}list.i.push(m[1]);continue}
+    fl();para.push(l.trim());
+  }
+  fp();fl();return out.join('');
+}
+function ansHtml(q){
+  return '<div class="ans" id="ans-'+q.id.replace(/[^a-z0-9]/gi,'_')+'">'+q.ans.map((id,i)=>{const a=CUR[q.sub].answers[id];return (q.ans.length>1?'<hr style="'+(i?'':'display:none')+'">':'')+'<div class="atl">'+(q.ans.length>1?'Answer part '+(i+1)+' of '+q.ans.length:'Model answer')+'</div><div class="at">'+esc(a.title)+'</div>'+mdr(a.md)+(a.basis?'<div class="basis"><b>Textbook basis:</b> '+esc(a.basis)+'</div>':'')}).join('')+'<button class="acp" data-copyans="'+q.id+'">Copy answer</button></div>';
+}
+function ansText(q){return q.ans.map(id=>{const a=CUR[q.sub].answers[id];return a.title+'\n\n'+a.md.replace(/\*\*/g,'').replace(/^##\s+/gm,'')}).join('\n\n---\n\n')}
+
+function ANSDONE(){return Object.keys(CUR).map(k=>SUBJ.find(x=>x[0]===k)[1]).join(', ')}
+const NOTES={acc:'Answers follow the DAVV FT-103C syllabus (accounting concepts and standards, journal, ledger and final accounts, depreciation, share capital, cost accounting, standard costing, break-even analysis and budgets). Every numerical was computed in full with the tables shown. Where a scan was blurred or a figure was missing, the assumption is stated at the top of the answer, so compare it with your paper. Written in original words, not copied from any book.',qt:'Answers follow the DAVV FT-102C syllabus (sets and functions, calculus, matrices and input-output, probability distributions, correlation and regression, time series, decision theory). Questions with long data tables or formulas are shown in short form, so open the Scan view for the exact figures. Numerical answers were computed and checked; where a scan was unclear the assumption is stated in the answer. Written in original words, not copied from any book.',bl:'Answers cover the Indian Contract Act 1872, Sale of Goods Act 1930, Negotiable Instruments Act 1881, Partnership Act 1932, the Companies Acts and the Consumer Protection Acts. The papers cite older Acts (Companies Act 1956, Consumer Protection Act 1986) which have since been replaced, so the newer law is noted where it matters. Written in original words; check section numbers against your textbook. This is study help, not legal advice.',me:'Answers follow the DAVV FT-108C syllabus (demand and supply, elasticity, production and costs, market structures, national income, trade cycles and policy). They are written in original words and not copied from any book. Numerical answers were checked by calculation; the case-study answers state their assumptions.',bc:'Answers follow the DAVV FT-107C syllabus units (communication process and barriers, non-verbal communication, listening, business writing, resumes and interviews, presentations). They are written in original words and not copied from any book, so match definitions and examples with your prescribed textbook. Case-study answers are one reasonable approach based on the facts in the case.',it:'Answers follow the DAVV FT-104C syllabus units (computer fundamentals, MS Office, internet, e-business, e-payment, EDI and security). They are written in original words and not copied from any book, so match definitions and examples with your prescribed textbook before the exam.',ob:'Answers follow the DAVV syllabus units and the frameworks of Robbins, Judge &amp; Vohra (Pearson), the first book on the DAVV reading list, with Luthans and Newstrom for supporting detail. They are written in original words and not copied from any book, so match definitions and examples with your own textbook before the exam.',be:'Answers follow standard Indian business environment texts and official sources (RBI, Economic Survey, WTO). Questions on current affairs are answered with figures as of the exam date, so verify any figure against the latest RBI, Government or WTO release. Written in original words, not copied from any book.',mpp:'Answers follow the DAVV syllabus (MS5A-501) and the frameworks of Koontz, Weihrich &amp; Cannice and Robbins &amp; Coulter, both on the DAVV reading list. They are written in original words and not copied from any book, so match definitions and examples with your own textbook before the exam.'}
+/* ---------- parsing ---------- */
+const HDR=/^(master of business|first semester|i semester|\(?full time|time\b|\[?\s*max|\[?\s*min|\(?[a-z ]*\bexamination|january|february|march|april|may|june|december|decembe)/i;
+function parse(p){
+  const lines=p.text.split('\n').map(s=>s.trim()).filter(Boolean);
+  const meta={marks:'',time:'',code:'',paper:''};
+  const joined=lines.slice(0,14).join(' ');
+  let m;
+  if(m=joined.match(/max\.?\s*marks[:\s]*([0-9]{2,3})/i))meta.marks=m[1];
+  if(m=joined.match(/time[:\s]*([0-9]|three|four|two)\s*hours?/i))meta.time=(m[1]==='3'||/three/i.test(m[1]))?'3 hours':m[1]+' hours';
+  if(m=joined.match(/\b(FT-?\s?10\d\s?C?|[A-Z]{1,3}-\d{3}(?:-F)?)\b/))meta.code=m[1].replace(/\s/g,'');
+  const SEC=/^section[\s\.]*[a-z]\b/i, NUM=/^(\d{1,2})\s*[\.\)\]]\s*(\S.*)$/;
+  // header ends at the first section heading or first numbered question (searched in the first 30 lines)
+  let hEnd=-1;
+  for(let i=0;i<Math.min(lines.length,30);i++){if(SEC.test(lines[i])||(NUM.test(lines[i])&&!/^\d{1,2}\s*[\.\)\]]\s*\d/.test(lines[i])&&!/^note/i.test(lines[i]))){hEnd=i;break}}
+  if(hEnd<0){hEnd=0;for(let i=0;i<Math.min(lines.length,14);i++){if(/^(note|master|first|i semester|time|\[|\(|january|february|march|april|may|june|december|decembe|[A-Z]{1,3}-?\s?\d{3}|FT-|roll)/i.test(lines[i]))hEnd=i+1;}}
+  const note=[];let inNote=false;
+  for(let i=0;i<hEnd;i++){const l=lines[i];
+    if(/^note/i.test(l)){inNote=true;note.push(l);continue}
+    if(inNote&&!/^(master|first|section)/i.test(l)){note.push(l);continue}
+    if(/:\s*[A-Z &]{8,}$/.test(l))meta.paper=l.split(':').pop().trim();
+  }
+  const body=lines.slice(hEnd);
+  const numbered=body.filter(l=>NUM.test(l)).length;
+  const strict=numbered>=4;
+  const secs=[];let cur=null,idx=0;
+  const startSec=l=>{cur={name:l.replace(/[\.\s]+/g,' ').replace(/^section\s*/i,'Section ').trim(),qs:[]};secs.push(cur)};
+  const newQ=(txt,label)=>{idx++;if(!cur){cur={name:'',qs:[]};secs.push(cur)}cur.qs.push({n:label||idx,lines:[txt]})};
+  for(const l of body){
+    if(SEC.test(l)&&l.length<22){startSec(l);continue}
+    const mm=l.match(NUM);
+    const prev=cur&&cur.qs.length?cur.qs[cur.qs.length-1]:null;
+    if(mm&&!/^\d/.test(mm[2])&&Number(mm[1])<=idx+3&&Number(mm[1])>=1){newQ(mm[2],Number(mm[1]));continue}
+    if(!prev){newQ(l);continue}
+    if(/^\(?[a-e]\)|^\([ivx]+\)/i.test(l)){prev.lines.push(l);continue}
+    {
+      const last=prev.lines[prev.lines.length-1];
+      const prevLen=prev.lines.join(' ').length;
+      const verb=/^(write|define|explain|discuss|what|how|why|describe|differentiate|distinguish|analy[sz]e|enumerate|critically|elaborate|state|list|compare|illustrate|comment|examine|evaluate|calculate|find|compute|prepare|from the|the following|"|“)/i.test(l);
+      const generic=!/^(and|or|the|in|of|to|for|with|by|on|at|as|if|is|are)\b/i.test(l)&&!/^[A-Z][a-z]{0,12}\s*[\d,\.]+\s/.test(l);
+      if(/[?.:\]\)]$/.test(last)&&/^["“‘'A-Z]/.test(l)&&prevLen>30&&prevLen<520&&l.length>18&&(strict?verb:(verb||generic))){newQ(l);continue}
+    }
+    prev.lines.push(l);
+  }
+  return {meta,note:note.join(' '),body:body.join('\n'),secs:secs.filter(s=>s.qs.length)};
+}
+function qText(q){return q.lines.join('\n')}
+const STOP=new Set('that this with from have which their there what when will into also such been these those about between them than then your each only other more most some very much like does were being would could should shall'.split(' '));
+function toks(s){return new Set((s.toLowerCase().match(/[a-z]{4,}/g)||[]).filter(w=>!STOP.has(w)))}
+function jac(a,b){let i=0;for(const x of a)if(b.has(x))i++;return i/(a.size+b.size-i||1)}
+
+/* ---------- prepare ---------- */
+function prepare(){
+  DATA.forEach(p=>{p.parsed=parse(p);
+    if(CUR[p.s]){const cur=CUR[p.s].papers.find(x=>x.y===p.y);if(cur){
+      p.parsed.secs=cur.sections.map(sec=>({name:sec.title,note:sec.note,case:sec.case,qs:sec.qs.map(q=>({n:q.n,lines:[q.text],ans:q.ans,marks:q.marks}))}));
+      p.parsed.note='';if(cur.code)p.parsed.meta.code=cur.code;p.curated=true}}
+    p.parsed.secs.forEach(s=>s.qs.forEach(q=>{q.id=p.id+'#'+q.n;q.sub=p.s;q.tk=toks(qText(q));q.rep=[]}))});
+  for(const k in CUR){const ps=DATA.filter(p=>p.s===k&&p.curated);
+    for(const a of ps)for(const b of ps){if(a===b)continue;a.parsed.secs.forEach(s=>s.qs.forEach(q=>{
+      if(s.case)return;
+      if(b.parsed.secs.some(s2=>!s2.case&&s2.qs.some(q2=>q2.ans.some(x=>q.ans.includes(x))))&&!q.rep.includes(b.y))q.rep.push(b.y)}))}}
+  for(const [k] of SUBJ){
+    if(CUR[k])continue;
+    const ps=DATA.filter(p=>p.s===k);
+    for(const a of ps)for(const b of ps){if(a===b||a.y===b.y)continue;
+      a.parsed.secs.forEach(s=>s.qs.forEach(q=>{
+        if(q.tk.size<5)return;
+        let best=0;b.parsed.secs.forEach(s2=>s2.qs.forEach(q2=>{if(q2.tk.size<5)return;const j=jac(q.tk,q2.tk);if(j>best)best=j}));
+        if(best>=0.42&&!q.rep.includes(b.y))q.rep.push(b.y);
+      }))}
+  }
+}
+
+/* ---------- views ---------- */
+function nav(){
+  const tot=DATA.length;
+  $('#nav').innerHTML='<div class="lbl">Start</div><button data-v="overview" '+(view==='overview'?'aria-current="true"':'')+'>Overview <span class="n">'+tot+'</span></button><div class="lbl">Subjects</div>'+
+   SUBJ.map(([k,n])=>'<button data-v="'+k+'" '+(view===k?'aria-current="true"':'')+'>'+n+' <span class="n">'+DATA.filter(p=>p.s===k).length+'</span></button>').join('');
+}
+function overview(){
+  const nq=DATA.reduce((a,p)=>a+p.parsed.secs.reduce((b,s)=>b+s.qs.length,0),0);
+  const nrep=DATA.reduce((a,p)=>a+p.parsed.secs.reduce((b,s)=>b+s.qs.filter(q=>q.rep.length).length,0),0);
+  const head='<tr><th>Subject</th>'+ORDER.map(o=>'<th>'+o.replace(' ','<br>')+'</th>').join('')+'</tr>';
+  const rows=SUBJ.map(([k,n])=>'<tr><td>'+n+'</td>'+ORDER.map(o=>{const p=DATA.find(x=>x.s===k&&x.y===o);return '<td>'+(p?'<button class="cell '+(p.quality==='low'?'low':p.quality==='fair'?'fair':'')+'" data-go="'+k+'|'+o+'" aria-label="'+n+', '+o+'" title="'+n+', '+o+'"></button>':'<span class="none">–</span>')+'</td>'}).join('')+'</tr>').join('');
+  $('#main').innerHTML='<h1>MBA first semester, all papers in one place</h1><p class="lede">Read the questions from every available exam, filter by subject and year, and spot the questions that keep coming back.</p>'+
+   '<div class="notice"><b>About the text.</b> The official DAVV site only publishes syllabi, so these papers come from the unofficial portal davvonline.com. They are scans read by OCR, so numbers, tables and formulas can contain mistakes. Each paper has a Scan view that shows the original pages, and a link to the PDF. <b>Organisation Behaviour, Principles &amp; Practices of Management, Business Environment, IT &amp; E-Business Fundamentals, Business Communication, Managerial Economics, Business Legislation, Quantitative Techniques and Accounting for Managers</b> have cleaned-up questions with a model answer for each one.</div>'+
+   '<div class="stats"><div class="stat"><b>'+DATA.length+'</b><span>papers</span></div><div class="stat"><b>'+nq+'</b><span>questions</span></div><div class="stat"><b>'+SUBJ.length+'</b><span>subjects</span></div><div class="stat"><b>'+nrep+'</b><span>questions asked more than once</span></div></div>'+
+   '<h2>Which papers exist</h2><div class="gridwrap"><table class="cov"><thead>'+head+'</thead><tbody>'+rows+'</tbody></table></div>'+
+   '<div class="legend"><span><i></i>Clean text</span><span><i class="fair"></i>Minor OCR errors likely</span><span><i class="low"></i>Hard to read, check the PDF</span><span>– No paper found</span></div>'+
+   '<p class="lede" style="margin-top:16px">No 2021 papers were found. Jan 2017 exists only for IT and Maths &amp; Statistics. Business Legislation and Mathematics &amp; Statistics belong to the old scheme; Business Communication and Managerial Economics are in the newer scheme.</p>';
+}
+function hi(s){
+  const e=esc(s);if(!term)return e;
+  return e.replace(new RegExp('('+term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>');
+}
+function qHtml(q,p){
+  const txt=qText(q);
+  const long=txt.length>900;
+  const body=q.lines.map((l,i)=>'<p class="'+(i>0&&/^\(?[a-e]\)|^\([ivx]+\)/i.test(l)?'sub':'')+'">'+hi(l)+'</p>').join('');
+  const starred=stars.has(q.id);
+  const rep=q.rep.length?'<div class="rep">Also asked in: '+q.rep.map(y=>'<span class="t">'+y+'</span>').join('')+'</div>':'';
+  const ha=!!q.ans;const op=ha&&openAns.has(q.id);
+  const mk=q.marks?'<span class="mk">'+q.marks+' marks</span>':'';
+  const abtn=ha?'<button class="abtn" data-ans="'+q.id+'" aria-expanded="'+op+'">'+(op?'Hide answer':'Show answer')+'</button>':'';
+  const apanel=op?ansHtml(q):'';
+  return '<div class="q'+(ha?' hasans':'')+'" data-id="'+q.id+'"><div class="qn">Q'+q.n+'</div><div><div class="qt'+(long?' clamp':'')+'">'+body+'</div></div><div class="acts"><button class="ic" data-star="'+q.id+'" aria-pressed="'+starred+'" aria-label="Star question" title="Star">'+(starred?'★':'☆')+'</button><button class="ic" data-copy="'+q.id+'" aria-label="Copy question" title="Copy">⧉</button></div>'+(long?'<button class="more" data-more>Read the full text</button>':'')+abtn+apanel+rep+'</div>';
+}
+function subject(k){
+  const sj=SUBJ.find(s=>s[0]===k);
+  const ps=DATA.filter(p=>p.s===k);
+  const years=ps.map(p=>p.y);
+  const t=term.toLowerCase();
+  let out='';let shownQ=0,shownP=0;
+  for(const p of ps){
+    if(yr!=='all'&&p.y!==yr)continue;
+    let secHtml='';let nQ=0;
+    for(const s of p.parsed.secs){
+      const qs=s.qs.filter(q=>(!t||qText(q).toLowerCase().includes(t))&&(!repOnly||q.rep.length)&&(!starOnly||stars.has(q.id)));
+      if(!qs.length)continue;nQ+=qs.length;
+      secHtml+=(s.name?'<div class="sec">'+esc(s.name)+(s.note?' <span class="mk" style="text-transform:none;letter-spacing:0;font-weight:400">'+esc(s.note)+'</span>':'')+'</div>':'')+(s.case&&!t?'<div class="case"><b>Case: '+esc(s.case.title)+'</b><p>'+esc(s.case.summary)+'</p></div>':'')+qs.map(q=>qHtml(q,p)).join('');
+    }
+    const total=p.parsed.secs.reduce((a,s)=>a+s.qs.length,0);
+    const weak=total<3;
+    if(weak){if((t&&!p.parsed.body.toLowerCase().includes(t))||repOnly||starOnly)continue}else if(!nQ)continue;
+    shownP++;shownQ+=nQ;
+    const sm=scanMode[p.id]===undefined?false:scanMode[p.id];
+    const m=p.parsed.meta;
+    const pill=p.quality==='low'?'<span class="pill low" title="Scan was hard to read">Check PDF</span>':p.quality==='fair'?'<span class="pill fair" title="Minor OCR errors likely">OCR fair</span>':'<span class="pill good" title="Clean text">OCR good</span>';
+    const metaBits=[m.marks?m.marks+' marks':'',m.time,m.code].filter(Boolean).join('</span><span>');
+    const isClosed=closed[p.id]===true;
+    out+='<section class="sheet'+(isClosed?' closed':'')+'" id="'+p.id.replace(/[^a-z0-9]/gi,'_')+'" data-pid="'+p.id+'"><div class="shead" data-toggle role="button" tabindex="0" aria-expanded="'+(!isClosed)+'"><span class="chev">▾</span><h3>'+p.y+'</h3><div class="meta"><span>'+metaBits+'</span></div><span class="sp"></span>'+pill+'<span class="vt" role="group" aria-label="View"><button data-view="q|'+p.id+'" aria-pressed="'+(!sm)+'">Questions</button><button data-view="s|'+p.id+'" aria-pressed="'+sm+'">Scan</button></span><a class="pdf" href="'+p.pdf+'" target="_blank" rel="noopener">Original PDF ↗</a></div><div class="sbody">'+(sm?'<div class="scan"><div class="cap">The original paper as scanned. Use it to check numbers, tables and formulas.</div>'+(p.pages||[]).map((u,i)=>'<img loading="lazy" src="'+u+'" alt="'+p.y+' paper, page '+(i+1)+'">').join('')+'</div>':(p.parsed.note?'<div class="instr">'+hi(p.parsed.note)+'</div>':'')+(weak?'<div class="instr">Question breaks could not be detected reliably for this paper, so the full text is shown. Switch to Scan to see the original layout.</div><div class="fallback">'+hi(p.parsed.body)+'</div>':secHtml))+'</div></section>';
+  }
+  const starN=stars.size;
+  $('#main').innerHTML='<h1>'+sj[1]+'</h1><p class="lede">'+(sj[2]?sj[2]+'. ':'')+ps.length+' papers from '+years[years.length-1]+' to '+years[0]+'.</p>'+
+   (CUR[k]?'<div class="notice ansnote"><b>Model answers included.</b> Every question in this subject has an exam-ready answer (about 150 to 300 words, case questions answered per part). Questions were typed out cleanly from the scans. Tap Show answer under any question. '+CUR[k].note+'</div>':'<div class="notice"><b>Answers.</b> Model answers are ready for '+ANSDONE()+'. This subject shows questions only for now.</div>')+
+   '<div class="toolbar"><div class="row"><input id="q" class="search" type="search" placeholder="Search these questions, for example Fayol or regression" value="'+esc(term)+'" aria-label="Search questions"><label class="tog"><input type="checkbox" id="rep" '+(repOnly?'checked':'')+'> Asked more than once</label><label class="tog"><input type="checkbox" id="stars" '+(starOnly?'checked':'')+'> Starred ('+starN+')</label></div>'+
+   '<div class="row"><div class="seg" id="years"><button class="chip" aria-pressed="'+(yr==='all')+'" data-y="all">All years</button>'+years.map(y=>'<button class="chip" aria-pressed="'+(yr===y)+'" data-y="'+y+'">'+y+'</button>').join('')+'</div><span class="sp"></span><button class="chip" id="exp">Expand all</button><button class="chip" id="col">Collapse all</button></div></div>'+
+   '<div class="count">Showing '+shownQ+' questions in '+shownP+' papers</div>'+(out||'<div class="empty">No questions match these filters.</div>');
+  const q=$('#q');if(term){q.focus();q.setSelectionRange(term.length,term.length)}
+}
+function render(){nav();view==='overview'?overview():subject(view);}
+function go(v,y){view=v;yr=y||'all';term='';repOnly=false;starOnly=false;render();window.scrollTo(0,0);try{history.replaceState(null,'','#'+v)}catch(_){}}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target;
+  let b;
+  if(b=t.closest('#nav button'))return go(b.dataset.v);
+  if(b=t.closest('[data-go]')){const [k,y]=b.dataset.go.split('|');go(k,y);return}
+  if(b=t.closest('#years .chip')){yr=b.dataset.y;return render()}
+  if(t.closest('#exp')){closed={};return render()}
+  if(t.closest('#col')){DATA.filter(p=>p.s===view).forEach(p=>closed[p.id]=true);return render()}
+  if(b=t.closest('[data-star]')){const id=b.dataset.star;stars.has(id)?stars.delete(id):stars.add(id);saveStars();b.setAttribute('aria-pressed',stars.has(id));b.textContent=stars.has(id)?'★':'☆';const l=document.querySelector('label.tog:last-child');if(l)l.lastChild.textContent=' Starred ('+stars.size+')';return}
+  if(b=t.closest('[data-copy]')){const id=b.dataset.copy;let txt='';DATA.forEach(p=>p.parsed.secs.forEach(s=>s.qs.forEach(q=>{if(q.id===id)txt=qText(q)+'\n('+p.y+', '+SUBJ.find(x=>x[0]===p.s)[1]+')'})));
+    try{navigator.clipboard.writeText(txt).then(()=>toast('Question copied'),()=>toast('Copy was blocked, select the text instead'))}catch(_){toast('Copy was blocked, select the text instead')}return}
+  if(b=t.closest('[data-ans]')){const id=b.dataset.ans;openAns.has(id)?openAns.delete(id):openAns.add(id);const y=window.scrollY;render();window.scrollTo(0,y);return}
+  if(b=t.closest('[data-copyans]')){const id=b.dataset.copyans;let txt='';DATA.forEach(p=>p.parsed.secs.forEach(s=>s.qs.forEach(q=>{if(q.id===id)txt=ansText(q)})));
+    try{navigator.clipboard.writeText(txt).then(()=>toast('Answer copied'),()=>toast('Copy was blocked, select the text instead'))}catch(_){toast('Copy was blocked, select the text instead')}return}
+  if(b=t.closest('[data-more]')){const qt=b.parentElement.querySelector('.qt');const open=qt.classList.toggle('clamp');b.textContent=open?'Read the full text':'Show less';return}
+  if(b=t.closest('[data-view]')){const [m,id]=b.dataset.view.split('|');scanMode[id]=(m==='s');const y=window.scrollY;render();window.scrollTo(0,y);return}
+  if(!t.closest('a')&&!t.closest('.vt')&&(b=t.closest('[data-toggle]'))){const s=b.parentElement;const id=s.dataset.pid;closed[id]=!s.classList.contains('closed');s.classList.toggle('closed');b.setAttribute('aria-expanded',!closed[id])}
+});
+document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('[data-toggle]');if(b&&(e.key==='Enter'||e.key===' ')&&e.target===b){e.preventDefault();b.click()}});
+document.addEventListener('input',e=>{
+  if(e.target.id==='q'){term=e.target.value.trim();clearTimeout(input.h);input.h=setTimeout(render,180)}
+});
+function input(){}
+document.addEventListener('change',e=>{
+  if(e.target.id==='rep'){repOnly=e.target.checked;render()}
+  if(e.target.id==='stars'){starOnly=e.target.checked;render()}
+});
+function fromHash(){const h=location.hash.slice(1);view=SUBJ.some(s=>s[0]===h)?h:'overview'}
+window.addEventListener('hashchange',()=>{fromHash();yr='all';term='';render()});
+Promise.all([fetch('papers.json').then(r=>r.json()),...['ob','mpp','be','it','bc','me','bl','qt','acc'].map(k=>fetch(k+'.json').then(r=>r.json()).then(j=>[k,j]).catch(()=>null))]).then(([d,...cs])=>{cs.forEach(c=>{if(c){c[1].note=NOTES[c[0]]||'';CUR[c[0]]=c[1]}});DATA=d.sort((a,b)=>ORDER.indexOf(b.y)-ORDER.indexOf(a.y));prepare();fromHash();render()})
+ .catch(()=>{$('#main').innerHTML='<div class="empty">Could not load the papers. Reload the page to try again.</div>'});
+</script>
+</body>
+</html>
